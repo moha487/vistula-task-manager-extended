@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager Extended</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Task Manager Extended</h1>
+      <p>Student ID: <span id="student-id">73180</span></p>
+      <nav>
+        <a id="statistics-link" href="statistics.html">Statistics</a>
+        <a href="info.json">info.json</a>
+      </nav>
+    </header>
+
+    <p id="status-message" role="status"></p>
+
+    <!-- Categories -->
+    <section class="card">
+      <h2>Categories</h2>
+      <ul id="category-list"></ul>
+      <form id="category-form" class="row">
+        <input type="text" id="category-name" placeholder="New category name" required>
+        <button type="submit">Add Category</button>
+      </form>
+    </section>
+
+    <!-- Create / edit a task -->
+    <section class="card">
+      <h2 id="form-title">Add Task</h2>
+      <form id="task-form">
+        <input type="text" id="task-title" placeholder="Task title" required>
+        <textarea id="task-description" placeholder="Description (optional)" rows="2"></textarea>
+        <label>Category
+          <select id="task-category" required></select>
+        </label>
+        <div class="row">
+          <button type="submit" id="task-submit">Add Task</button>
+          <button type="button" id="task-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters -->
+    <section class="card">
+      <h2>Tasks</h2>
+      <div class="row filters">
+        <label>Category
+          <select id="filter-category">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="filter-status">
+            <option value="">All</option>
+            <option value="false">Incomplete</option>
+            <option value="true">Completed</option>
+          </select>
+        </label>
+      </div>
+      <p class="request">Request: <code id="current-request"></code></p>
+      <div id="task-list"></div>
+    </section>
+
+    <!-- REST API demonstration (the 6 required requests) -->
+    <section class="card">
+      <h2>REST API Demo</h2>
+      <p class="hint">Runs each required request against Supabase and shows the real response.
+        IDs are taken from real records in the database.</p>
+      <div id="api-demo" class="demo-buttons"></div>
+      <pre id="api-output">Click a request to run it.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
